@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحة تيرمينال داكن</title>
+  
+  <!-- الخطوط -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Orbitron', sans-serif;
+      color: #e5e5e5;
+      min-height: 100vh;
+      /* ضع رابط الصورة هنا بدلاً من url('رابط-صورتك') */
+      background: url('رابط-صورتك') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+    }
+    
+    /* طبقة داكنة فوق الخلفية */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: -1;
+    }
+    
+    .container {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    
+    /* الشريط الجانبي */
+    .sidebar {
+      padding: 24px;
+    }
+    
+    .panel {
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 16px;
+      background: rgba(0,0,0,.6);
+      backdrop-filter: blur(6px);
+    }
+    
+    .btn {
+      width: 100%;
+      background: #0b0b0b;
+      border: 1px solid #1e1e1e;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      color: #27ff8a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .btn:hover {
+      background: #1a1a1a;
+      border-color: #27ff8a;
+    }
+    
+    /* المحتوى الرئيسي */
+    .main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    
+    .card {
+      max-width: 720px;
+      width: 100%;
+      text-align: center;
+      background: rgba(0,0,0,.55);
+      border: 1px solid #1f1f1f;
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+    
+    .image {
+      border: 1px solid #222;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    
+    .image img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      filter: grayscale(100%);
+    }
+    
+    h1 {
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+      color: #27ff8a;
+      text-shadow: 0 0 10px rgba(39, 255, 138, 0.3);
+    }
+    
+    /* التيرمينال */
+    .terminal {
+      margin: 0 auto 18px;
+      max-width: 520px;
+      background: #050505;
+      border: 1px solid #1c1c1c;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: left;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+    
+    .dots {
+      color: #555;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    
+    .line {
+      margin: 6px 0;
+      line-height: 1.6;
+    }
+    
+    .prompt {
+      color: #888;
+    }
+    
+    .user {
+      color: #fff;
+    }
+    
+    .green {
+      color: #27ff8a;
+    }
+    
+    .footer {
+      font-size: 11px;
+      color: #666;
+      letter-spacing: 1px;
+      margin-top: 12px;
+    }
+    
+    /* للهواتف */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        order: 2;
+      }
+      .main {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+      <div class="panel">
+        <button class="btn">The Anti Cheat Just Bypassed?</button>
+        <button class="btn">basic security ?</button>
+        <button class="btn">web concepts</button>
+        <button class="btn">dev tools Bypass</button>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+      <div class="card">
+        <div class="image">
+          <!-- يمكنك إضافة صورة هنا أيضاً -->
+          <img src="data:image/jpeg;base64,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" alt="dark anime">
+        </div>
+
+        <h1>HACKED BY 60vk</h1>
+
+        <div class="terminal">
+          <div class="dots">○ ○ ○ &nbsp; discord.gg/023</div>
+          <div class="line">
+            <span class="prompt">60vk@system:~$</span>
+            <span class="user"> why?</span>
+          </div>
+          <div class="line green">
+            60vk : السلام عليكم ورحمة الله وبركاته
+          </div>
+        </div>
+
+        <div class="footer">
+          OFFICIALLY BLACKSHAMMER · A0vkNETWORK
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
